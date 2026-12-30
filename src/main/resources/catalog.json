@@ -1,0 +1,326 @@
+{
+  "policies": [
+    {"id":"P01","domain":"财政","name":"临时减税","description":"降低综合税率，刺激企业投资。","cost":0,"delay":0,"duration":0,"upkeep":0,
+      "immediate":{"metrics":{"TAX_RATE":-2},"groups":{"OWNERS":2}},"excludes":"P04"},
+    {"id":"P02","domain":"就业","name":"岗位培训","description":"补贴企业为失业居民提供培训岗位。","cost":6,"delay":0,"duration":3,"upkeep":1,
+      "condition":{"metric":"UNEMPLOYMENT","min":5},"periodic":{"metrics":{"UNEMPLOYMENT":-0.4},"groups":{"WORKERS":1.3}}},
+    {"id":"P03","domain":"医疗","name":"乡村诊所","description":"建立基层诊疗网络，改善农村医疗可及性。","cost":12,"delay":2,"duration":4,"upkeep":2,
+      "onStart":{"metrics":{"HEALTH":3}},"periodic":{"metrics":{"HEALTH":0.5},"groups":{"FARMERS":0.5,"RETIREES":1.5}}},
+    {"id":"P04","domain":"财政","name":"财政增收","description":"提高税率，增加公共服务预算。","cost":0,"delay":0,"duration":0,"upkeep":0,
+      "immediate":{"metrics":{"TAX_RATE":2},"groups":{"OWNERS":-2}},"excludes":"P01"},
+    {"id":"P05","domain":"教育","name":"大学科研基金","description":"资助高校和企业联合研发。","cost":10,"delay":1,"duration":4,"upkeep":1,
+      "periodic":{"metrics":{"EDUCATION":1,"ECONOMY":0.3},"groups":{"EXPERTS":1.5}}},
+    {"id":"P06","domain":"经济","name":"港口扩建","description":"扩建货运码头，增加就业并扩大吞吐量。","cost":18,"delay":1,"duration":3,"upkeep":2,
+      "periodic":{"metrics":{"INFRASTRUCTURE":1.5,"ECONOMY":0.7,"ENVIRONMENT":-0.8},"groups":{"OWNERS":1,"FARMERS":-0.5}}},
+    {"id":"P07","domain":"环境","name":"河口湿地修复","description":"恢复河口生态，限制沿岸工业排放。","cost":8,"delay":0,"duration":4,"upkeep":1,
+      "periodic":{"metrics":{"ENVIRONMENT":1.3,"ECONOMY":-0.2},"groups":{"FARMERS":1.3}}},
+    {"id":"P08","domain":"保障","name":"养老补贴","description":"提高低收入退休居民的生活补贴。","cost":5,"delay":0,"duration":4,"upkeep":3,
+      "periodic":{"metrics":{"INEQUALITY":-0.7},"groups":{"RETIREES":2}}},
+    {"id":"P09","domain":"经济","name":"小微企业信贷","description":"为小型企业提供低息周转贷款。","cost":5,"delay":0,"duration":3,"upkeep":1,
+      "periodic":{"metrics":{"ECONOMY":0.6,"UNEMPLOYMENT":-0.2},"groups":{"OWNERS":1,"WORKERS":0.5}}},
+    {"id":"P10","domain":"经济","name":"山区物流网","description":"铺设冷链运输线路，降低农产品损耗。","cost":11,"delay":1,"duration":3,"upkeep":2,
+      "periodic":{"metrics":{"INFRASTRUCTURE":1,"ECONOMY":0.4},"groups":{"FARMERS":1.5}},"onStart":{"metrics":{"UNEMPLOYMENT":-0.6}}},
+    {"id":"P11","domain":"经济","name":"工业园招商","description":"吸引制造企业入驻，增加用地压力。","cost":9,"delay":1,"duration":4,"upkeep":1,
+      "periodic":{"metrics":{"ECONOMY":0.9,"ENVIRONMENT":-0.7},"groups":{"OWNERS":1.4,"FARMERS":-0.7}},"excludes":"P20","condition":{"metric":"INFRASTRUCTURE","min":50}},
+    {"id":"P12","domain":"财政","name":"累进税制","description":"提高高收入群体税负，缩小收入差距。","cost":1,"delay":0,"duration":0,"upkeep":0,
+      "immediate":{"metrics":{"TAX_RATE":1,"INEQUALITY":-2},"groups":{"OWNERS":-3,"WORKERS":2}},"excludes":"P01"},
+    {"id":"P13","domain":"财政","name":"行政支出审计","description":"暂停低效工程，公开财政审计结果。","cost":2,"delay":0,"duration":0,"upkeep":0,
+      "immediate":{"metrics":{"STABILITY":1,"ECONOMY":-0.3},"groups":{"CIVIL":-2,"EXPERTS":1}},"condition":{"metric":"DEBT","min":60}},
+    {"id":"P14","domain":"教育","name":"乡村教师津贴","description":"为山区学校招募教师。","cost":5,"delay":0,"duration":3,"upkeep":2,
+      "periodic":{"metrics":{"EDUCATION":1,"INEQUALITY":-0.4},"groups":{"FARMERS":1,"EXPERTS":0.7}}},
+    {"id":"P15","domain":"教育","name":"职业学院扩招","description":"增设机械维修与护理课程。","cost":8,"delay":2,"duration":3,"upkeep":2,
+      "periodic":{"metrics":{"EDUCATION":1.2,"UNEMPLOYMENT":-0.4},"groups":{"WORKERS":1,"EXPERTS":0.5}}},
+    {"id":"P16","domain":"教育","name":"公立图书馆","description":"开放夜间自习室和公共阅览空间。","cost":4,"delay":0,"duration":2,"upkeep":1,
+      "periodic":{"metrics":{"EDUCATION":0.8,"STABILITY":0.4},"groups":{"EXPERTS":1,"RETIREES":0.5}}},
+    {"id":"P17","domain":"医疗","name":"预防接种计划","description":"组织社区接种和健康随访。","cost":6,"delay":0,"duration":2,"upkeep":1,
+      "periodic":{"metrics":{"HEALTH":1.2},"groups":{"RETIREES":1,"WORKERS":0.6}},"immediate":{"metrics":{"STABILITY":0.5}}},
+    {"id":"P18","domain":"医疗","name":"急救中心扩容","description":"建设区域急救中心和调度网络。","cost":14,"delay":2,"duration":3,"upkeep":2,
+      "periodic":{"metrics":{"HEALTH":1.1},"groups":{"RETIREES":1.5,"CIVIL":0.5}},"onStart":{"metrics":{"INFRASTRUCTURE":1,"HEALTH":2}}},
+    {"id":"P19","domain":"医疗","name":"药品集中采购","description":"统一采购常用药品，压低零售价。","cost":3,"delay":0,"duration":0,"upkeep":0,
+      "immediate":{"metrics":{"HEALTH":1.5,"INEQUALITY":-0.5},"groups":{"RETIREES":3,"OWNERS":-2}}},
+    {"id":"P20","domain":"环境","name":"工业排放限额","description":"限制高排放工厂产量。","cost":2,"delay":0,"duration":3,"upkeep":0,
+      "periodic":{"metrics":{"ENVIRONMENT":2,"ECONOMY":-0.6},"groups":{"OWNERS":-1.5,"FARMERS":1}},"excludes":"P11"},
+    {"id":"P21","domain":"环境","name":"清洁能源改造","description":"更新燃煤设备，降低工厂能耗。","cost":16,"delay":2,"duration":4,"upkeep":2,
+      "periodic":{"metrics":{"ENVIRONMENT":1.6,"ECONOMY":0.3},"groups":{"EXPERTS":1,"OWNERS":0.4}},"onStart":{"metrics":{"INFRASTRUCTURE":1}}},
+    {"id":"P22","domain":"环境","name":"农田节水灌溉","description":"建设节水渠和雨水蓄水池。","cost":7,"delay":1,"duration":3,"upkeep":1,
+      "periodic":{"metrics":{"ENVIRONMENT":0.8,"INFRASTRUCTURE":0.6},"groups":{"FARMERS":1.5}}},
+    {"id":"P23","domain":"就业","name":"公共工程岗位","description":"招募失业居民参与道路维修。","cost":6,"delay":0,"duration":3,"upkeep":2,
+      "periodic":{"metrics":{"UNEMPLOYMENT":-0.7,"INFRASTRUCTURE":0.8},"groups":{"WORKERS":1.3}},"condition":{"metric":"UNEMPLOYMENT","min":7}},
+    {"id":"P24","domain":"就业","name":"青年创业补贴","description":"扶持高校毕业生创办小企业。","cost":5,"delay":1,"duration":3,"upkeep":1,
+      "periodic":{"metrics":{"ECONOMY":0.3,"UNEMPLOYMENT":-0.3},"groups":{"EXPERTS":1,"OWNERS":0.5}}},
+    {"id":"P25","domain":"就业","name":"最低工资调整","description":"提高工资下限，减轻低薪家庭压力。","cost":0,"delay":0,"duration":0,"upkeep":0,
+      "immediate":{"metrics":{"INEQUALITY":-1.5,"UNEMPLOYMENT":0.5},"groups":{"WORKERS":3,"OWNERS":-2}}},
+    {"id":"P26","domain":"保障","name":"住房租金补助","description":"向低收入租户发放住房补助。","cost":4,"delay":0,"duration":4,"upkeep":2,
+      "periodic":{"metrics":{"INEQUALITY":-0.8,"STABILITY":0.5},"groups":{"WORKERS":1,"RETIREES":0.5}}},
+    {"id":"P27","domain":"保障","name":"失业保险扩围","description":"将短期合同工纳入保险范围。","cost":5,"delay":0,"duration":3,"upkeep":2,
+      "periodic":{"metrics":{"STABILITY":0.7,"INEQUALITY":-0.5},"groups":{"WORKERS":1.4,"OWNERS":-0.5}},"condition":{"metric":"UNEMPLOYMENT","min":6}},
+    {"id":"P28","domain":"保障","name":"社区托育中心","description":"建设公共托育设施，帮助家长重返工作。","cost":8,"delay":1,"duration":3,"upkeep":1,
+      "periodic":{"metrics":{"UNEMPLOYMENT":-0.3,"HEALTH":0.4},"groups":{"WORKERS":1,"RETIREES":0.5}},"onStart":{"metrics":{"STABILITY":1}}}
+  ],
+  "events": [
+    {"id":"E01","title":"港口设备故障","description":"两台装卸设备停机，出口订单开始积压。","weight":6,
+      "options": [
+        {"id":"REPAIR","label":"紧急维修","cost":5,"effect":{"metrics":{"INFRASTRUCTURE":1}},"followUp":"E02"},
+        {"id":"WAIT","label":"调整运输班次","cost":0,"effect":{"metrics":{"ECONOMY":-1},"groups":{"OWNERS":-2}}}
+      ]
+    },
+    {"id":"E02","title":"码头复查","description":"设备恢复运行，工程师建议加装监测传感器。",
+      "options": [
+        {"id":"INSTALL","label":"安装传感器","cost":3,"effect":{"metrics":{"INFRASTRUCTURE":1.5}}},
+        {"id":"INSPECT","label":"安排例行检查","cost":0,"effect":{"groups":{"CIVIL":-1}}}
+      ]
+    },
+    {"id":"E03","title":"年度预算听证","description":"议会要求公开本年度的财政收支。","quarter":4,
+      "options": [
+        {"id":"OPEN","label":"举办公开听证","cost":2,"effect":{"metrics":{"STABILITY":2},"groups":{"CIVIL":1}}},
+        {"id":"REPORT","label":"发布书面报告","cost":0,"effect":{"groups":{"EXPERTS":-1}}}
+      ]
+    },
+    {"id":"E04","title":"就业压力","description":"求职人数增加，工会请求紧急援助。","weight":9,"condition":{"metric":"UNEMPLOYMENT","min":8},"unlessPolicy":"P02",
+      "options": [
+        {"id":"JOBS","label":"增设公共岗位","cost":6,"effect":{"metrics":{"UNEMPLOYMENT":-1},"groups":{"WORKERS":2}}},
+        {"id":"FAIR","label":"组织招聘会","cost":0,"effect":{"groups":{"WORKERS":-1}}}
+      ]
+    },
+    {"id":"E05","title":"农产品滞销","description":"丰收季的仓库已满，农户急需新销路。","weight":4,
+      "options": [
+        {"id":"BUY","label":"启动储备收购","cost":4,"effect":{"groups":{"FARMERS":3}}},
+        {"id":"MARKET","label":"开放临时集市","cost":0,"effect":{"metrics":{"ECONOMY":0.3},"groups":{"FARMERS":-1}}}
+      ]
+    },
+    {"id":"E06","title":"大学实验室合作","description":"大学城提出与港区联合建设材料实验室。","weight":3,
+      "options": [
+        {"id":"FUND","label":"拨款建设","cost":7,"effect":{"metrics":{"EDUCATION":2,"ECONOMY":0.5}}},
+        {"id":"LEASE","label":"开放现有场地","cost":0,"effect":{"groups":{"EXPERTS":1}}}
+      ]
+    },
+    {"id":"E07","title":"河口水质预警","description":"检测站发现河口污染浓度升高。","weight":8,"condition":{"metric":"ENVIRONMENT","max":60},
+      "options": [
+        {"id":"CLEAN","label":"清理污染源","cost":6,"effect":{"metrics":{"ENVIRONMENT":3}}},
+        {"id":"LIMIT","label":"限制排放","cost":0,"effect":{"metrics":{"ENVIRONMENT":1,"ECONOMY":-1}}}
+      ]
+    },
+    {"id":"E08","title":"公共交通检修","description":"城市公交车队进入集中检修期。","weight":4,
+      "options": [
+        {"id":"REPLACE","label":"更新车辆","cost":5,"effect":{"metrics":{"INFRASTRUCTURE":2}}},
+        {"id":"REDUCE","label":"减少班次","cost":0,"effect":{"groups":{"WORKERS":-2}}}
+      ]
+    },
+    {"id":"E09","title":"养老服务调查","description":"调查显示退休居民希望增加社区门诊。","quarter":8,
+      "options": [
+        {"id":"CARE","label":"增设门诊","cost":5,"effect":{"metrics":{"HEALTH":1},"groups":{"RETIREES":3}}},
+        {"id":"PLAN","label":"调整预约制度","cost":0,"effect":{"groups":{"RETIREES":-1}}}
+      ]
+    },
+    {"id":"E10","title":"债务压力","description":"债务增加，预算部门要求控制开支。","weight":8,"condition":{"metric":"DEBT","min":85},
+      "options": [
+        {"id":"TAX","label":"提高税率","cost":0,"effect":{"metrics":{"TAX_RATE":2},"groups":{"OWNERS":-2}}},
+        {"id":"CUT","label":"缩减公共项目","cost":0,"effect":{"metrics":{"INFRASTRUCTURE":-1,"STABILITY":-1}}}
+      ]
+    },
+    {"id":"E11","title":"海岸风暴","description":"沿海地区出现强风，港区作业受到影响。","weight":4,
+      "options": [
+        {"id":"PROTECT","label":"加固防护设施","cost":4,"effect":{"metrics":{"INFRASTRUCTURE":1}}},
+        {"id":"CLOSE","label":"暂时关闭港口","cost":0,"effect":{"metrics":{"ECONOMY":-1}}}
+      ]
+    },
+    {"id":"E12","title":"任期公开评议","description":"社会组织邀请政府展示四年来的治理成果。","quarter":16,
+      "options": [
+        {"id":"FORUM","label":"举办公开论坛","cost":2,"effect":{"metrics":{"STABILITY":1},"groups":{"EXPERTS":2}}},
+        {"id":"PUBLISH","label":"发布统计报告","cost":0,"effect":{"groups":{"CIVIL":1}}}
+      ]
+    },
+    {"id":"E13","title":"山区公路塌方","description":"山路中断，几座村庄的货物无法运出。","scenario":"HIGHLAND","quarter":1,
+      "options": [
+        {"id":"A","label":"抢修主路","cost":5,"effect":{"metrics":{"INFRASTRUCTURE":2},"groups":{"FARMERS":2}},"followUp":"E14"},
+        {"id":"B","label":"临时绕行","cost":0,"effect":{"metrics":{"ECONOMY":-1},"groups":{"FARMERS":-2}}}
+      ]
+    },
+    {"id":"E14","title":"山路验收","description":"主路抢通后，货运站希望增加一处卸货区。",
+      "options": [
+        {"id":"A","label":"修建卸货区","cost":3,"effect":{"metrics":{"ECONOMY":1},"groups":{"FARMERS":1}}},
+        {"id":"B","label":"限制载重","cost":0,"effect":{"metrics":{"INFRASTRUCTURE":1},"groups":{"OWNERS":-1}}}
+      ]
+    },
+    {"id":"E15","title":"港区烟霾","description":"连续数日的烟霾影响港区居民出行。","scenario":"ESTUARY","quarter":1,
+      "options": [
+        {"id":"A","label":"临时停产检查","cost":3,"effect":{"metrics":{"ENVIRONMENT":3,"ECONOMY":-1},"groups":{"OWNERS":-2}},"followUp":"E16"},
+        {"id":"B","label":"发布出行提醒","cost":0,"effect":{"metrics":{"HEALTH":-1},"groups":{"WORKERS":-2}}}
+      ]
+    },
+    {"id":"E16","title":"工厂复产申请","description":"检查发现老式锅炉耗能过高，厂方申请复产。",
+      "options": [
+        {"id":"A","label":"补贴设备更新","cost":5,"effect":{"metrics":{"ENVIRONMENT":2,"ECONOMY":1}}},
+        {"id":"B","label":"分批复产","cost":0,"effect":{"metrics":{"ECONOMY":0.5,"ENVIRONMENT":-0.5}}}
+      ]
+    },
+    {"id":"E17","title":"联合招聘会","description":"参加岗位培训的企业提交了新一轮用工计划。","weight":10,"requiresPolicy":"P02",
+      "options": [
+        {"id":"A","label":"补贴首批聘用","cost":4,"effect":{"metrics":{"UNEMPLOYMENT":-1},"groups":{"WORKERS":2}}},
+        {"id":"B","label":"开放报名平台","cost":0,"effect":{"metrics":{"UNEMPLOYMENT":-0.3},"groups":{"OWNERS":1}}}
+      ]
+    },
+    {"id":"E18","title":"诊所人员短缺","description":"乡村诊所需要更多轮班医师。","weight":8,"requiresPolicy":"P03","fromQuarter":3,
+      "options": [
+        {"id":"A","label":"补贴驻村医师","cost":3,"effect":{"metrics":{"HEALTH":1.5},"groups":{"FARMERS":2}}},
+        {"id":"B","label":"轮换城市医生","cost":0,"effect":{"metrics":{"HEALTH":0.5},"groups":{"RETIREES":-1}}}
+      ]
+    },
+    {"id":"E19","title":"码头用地争议","description":"扩建计划涉及一片沿海耕地。","weight":9,"requiresPolicy":"P06",
+      "options": [
+        {"id":"A","label":"补偿农户","cost":5,"effect":{"metrics":{"STABILITY":1},"groups":{"FARMERS":3}}},
+        {"id":"B","label":"缩小工程范围","cost":0,"effect":{"metrics":{"ECONOMY":-0.5},"groups":{"OWNERS":-2}}}
+      ]
+    },
+    {"id":"E20","title":"湿地候鸟回归","description":"保护区记录到多年未见的候鸟群。","weight":8,"requiresPolicy":"P07",
+      "options": [
+        {"id":"A","label":"开放生态步道","cost":2,"effect":{"metrics":{"ECONOMY":1},"groups":{"FARMERS":1}}},
+        {"id":"B","label":"维持封闭保护","cost":0,"effect":{"metrics":{"ENVIRONMENT":1},"groups":{"OWNERS":-1}}}
+      ]
+    },
+    {"id":"E21","title":"流动人口增长","description":"新居民集中迁入，租赁市场供不应求。","weight":6,"fromQuarter":3,"condition":{"metric":"POPULATION","min":1010},
+      "options": [
+        {"id":"A","label":"增建周转住房","cost":7,"effect":{"metrics":{"INEQUALITY":-2,"STABILITY":1}}},
+        {"id":"B","label":"放宽分租限制","cost":0,"effect":{"metrics":{"STABILITY":-0.5},"groups":{"WORKERS":-1}}}
+      ]
+    },
+    {"id":"E22","title":"医院排队过长","description":"门诊预约已排到下个月。","weight":6,"fromQuarter":3,"condition":{"metric":"HEALTH","max":55},
+      "options": [
+        {"id":"A","label":"开放夜间门诊","cost":4,"effect":{"metrics":{"HEALTH":2},"groups":{"RETIREES":1}}},
+        {"id":"B","label":"调整分诊规则","cost":0,"effect":{"metrics":{"HEALTH":0.5},"groups":{"CIVIL":-1}}}
+      ]
+    },
+    {"id":"E23","title":"校舍维修积压","description":"多个学校的实验室暂停开放。","weight":6,"fromQuarter":3,"condition":{"metric":"EDUCATION","max":55},
+      "options": [
+        {"id":"A","label":"集中维修","cost":5,"effect":{"metrics":{"EDUCATION":2,"INFRASTRUCTURE":1}}},
+        {"id":"B","label":"合并课程","cost":0,"effect":{"metrics":{"EDUCATION":-1},"groups":{"EXPERTS":-1}}}
+      ]
+    },
+    {"id":"E24","title":"桥梁限行","description":"工程师发现跨河桥梁出现裂缝。","weight":6,"fromQuarter":3,"condition":{"metric":"INFRASTRUCTURE","max":50},
+      "options": [
+        {"id":"A","label":"更换桥面","cost":6,"effect":{"metrics":{"INFRASTRUCTURE":3},"groups":{"WORKERS":1}},"followUp":"E25"},
+        {"id":"B","label":"限制货运","cost":0,"effect":{"metrics":{"ECONOMY":-1},"groups":{"OWNERS":-1}}}
+      ]
+    },
+    {"id":"E25","title":"大桥重新通车","description":"大桥通过验收，交通部门提出新的收费方案。",
+      "options": [
+        {"id":"A","label":"免收通行费","cost":2,"effect":{"metrics":{"ECONOMY":1},"groups":{"WORKERS":2}}},
+        {"id":"B","label":"优先货运","cost":0,"effect":{"metrics":{"ECONOMY":0.5},"groups":{"OWNERS":2}}}
+      ]
+    },
+    {"id":"E26","title":"收入差距扩大","description":"工会要求公布主要行业的薪酬分布。","weight":6,"fromQuarter":3,"condition":{"metric":"INEQUALITY","min":40},
+      "options": [
+        {"id":"A","label":"推进工资协商","cost":2,"effect":{"metrics":{"INEQUALITY":-2},"groups":{"WORKERS":2}}},
+        {"id":"B","label":"公开统计报告","cost":0,"effect":{"metrics":{"STABILITY":0.5},"groups":{"EXPERTS":1}}}
+      ]
+    },
+    {"id":"E27","title":"公共服务投诉","description":"市政热线收到大量办事延误投诉。","weight":6,"fromQuarter":3,"condition":{"metric":"STABILITY","max":58},
+      "options": [
+        {"id":"A","label":"增派窗口人员","cost":3,"effect":{"metrics":{"STABILITY":2},"groups":{"CIVIL":1}}},
+        {"id":"B","label":"调整预约流程","cost":0,"effect":{"metrics":{"STABILITY":0.5},"groups":{"CIVIL":-1}}}
+      ]
+    },
+    {"id":"E28","title":"税负争议","description":"商会要求降低经营成本。","weight":6,"fromQuarter":3,"condition":{"metric":"TAX_RATE","min":22},
+      "options": [
+        {"id":"A","label":"减免小企业税费","cost":0,"effect":{"metrics":{"TAX_RATE":-1},"groups":{"OWNERS":2}}},
+        {"id":"B","label":"维持现行税制","cost":0,"effect":{"metrics":{"STABILITY":-0.5},"groups":{"OWNERS":-2}}}
+      ]
+    },
+    {"id":"E29","title":"财政紧缩","description":"财务部门预计部分项目将面临资金缺口。","weight":12,"fromQuarter":3,"condition":{"metric":"TREASURY","max":40},
+      "options": [
+        {"id":"A","label":"暂缓建设","cost":0,"effect":{"metrics":{"INFRASTRUCTURE":-1,"STABILITY":-1}}},
+        {"id":"B","label":"调整税率","cost":0,"effect":{"metrics":{"TAX_RATE":1},"groups":{"OWNERS":-2}}}
+      ]
+    },
+    {"id":"E30","title":"消费信心下降","description":"商场客流下降，小商户库存积压。","weight":6,"fromQuarter":3,"condition":{"metric":"ECONOMY","max":50},
+      "options": [
+        {"id":"A","label":"发放消费券","cost":5,"effect":{"metrics":{"ECONOMY":2},"groups":{"OWNERS":1}}},
+        {"id":"B","label":"延长营业时间","cost":0,"effect":{"metrics":{"ECONOMY":0.3},"groups":{"WORKERS":-1}}}
+      ]
+    },
+    {"id":"E31","title":"社区信任危机","description":"多个社区要求政府解释近期决策。","weight":6,"fromQuarter":3,"condition":{"metric":"SUPPORT","max":55},
+      "options": [
+        {"id":"A","label":"举办居民议事会","cost":1,"effect":{"metrics":{"STABILITY":2},"groups":{"WORKERS":1,"FARMERS":1}}},
+        {"id":"B","label":"发布问答手册","cost":0,"effect":{"metrics":{"STABILITY":0.5},"groups":{"EXPERTS":-1}}}
+      ]
+    },
+    {"id":"E32","title":"外贸订单增加","description":"海外采购商要求扩大交货量。","weight":6,"fromQuarter":3,"condition":{"metric":"ECONOMY","min":65},
+      "options": [
+        {"id":"A","label":"扩充运输班次","cost":3,"effect":{"metrics":{"ECONOMY":1.5,"ENVIRONMENT":-0.5}}},
+        {"id":"B","label":"限制接单规模","cost":0,"effect":{"metrics":{"ECONOMY":0.5},"groups":{"OWNERS":-1}}}
+      ]
+    },
+    {"id":"E33","title":"沿岸渔业减产","description":"渔民报告近岸鱼群数量明显下降。","weight":6,"fromQuarter":3,"condition":{"metric":"ENVIRONMENT","max":50},
+      "options": [
+        {"id":"A","label":"恢复产卵区","cost":4,"effect":{"metrics":{"ENVIRONMENT":2},"groups":{"FARMERS":2}}},
+        {"id":"B","label":"缩短捕捞季","cost":0,"effect":{"metrics":{"ENVIRONMENT":1},"groups":{"FARMERS":-2}}}
+      ]
+    },
+    {"id":"E34","title":"地区文化节","description":"主办方申请使用市政广场举办文化节。","weight":5,"fromQuarter":3,
+      "options": [
+        {"id":"A","label":"资助公共展演","cost":2,"effect":{"metrics":{"STABILITY":1},"groups":{"EXPERTS":1}}},
+        {"id":"B","label":"开放场地","cost":0,"effect":{"metrics":{"ECONOMY":0.3}}}
+      ]
+    },
+    {"id":"E35","title":"暴雨季来临","description":"气象台预计未来数周将有持续降雨。","weight":5,"fromQuarter":3,
+      "options": [
+        {"id":"A","label":"提前加固堤坝","cost":4,"effect":{"metrics":{"INFRASTRUCTURE":1}},"followUp":"E36"},
+        {"id":"B","label":"发布避险通知","cost":0,"effect":{"metrics":{"INFRASTRUCTURE":-1},"groups":{"FARMERS":-1}}}
+      ]
+    },
+    {"id":"E36","title":"堤坝工程复盘","description":"防洪工程顺利完工，附近村庄希望利用新水渠。",
+      "options": [
+        {"id":"A","label":"配套灌溉设施","cost":3,"effect":{"metrics":{"ENVIRONMENT":1},"groups":{"FARMERS":2}}},
+        {"id":"B","label":"保留防洪用途","cost":0,"effect":{"metrics":{"STABILITY":1}}}
+      ]
+    },
+    {"id":"E37","title":"区域运动会","description":"学校和企业希望联合举办地区运动会。","weight":4,"fromQuarter":3,
+      "options": [
+        {"id":"A","label":"整修体育馆","cost":3,"effect":{"metrics":{"HEALTH":1,"INFRASTRUCTURE":1}}},
+        {"id":"B","label":"开放校园场地","cost":0,"effect":{"metrics":{"HEALTH":0.5},"groups":{"EXPERTS":-1}}}
+      ]
+    },
+    {"id":"E38","title":"流感季","description":"社区诊所发现就诊人数上升。","weight":5,"fromQuarter":3,
+      "options": [
+        {"id":"A","label":"组织社区筛查","cost":3,"effect":{"metrics":{"HEALTH":1},"groups":{"RETIREES":1}},"followUp":"E39"},
+        {"id":"B","label":"增发防护指南","cost":0,"effect":{"metrics":{"HEALTH":-0.5}}}
+      ]
+    },
+    {"id":"E39","title":"筛查结果公布","description":"筛查发现部分社区缺少常用药品。",
+      "options": [
+        {"id":"A","label":"补充药品库存","cost":2,"effect":{"metrics":{"HEALTH":1.5}}},
+        {"id":"B","label":"协调邻区调拨","cost":0,"effect":{"metrics":{"HEALTH":0.5},"groups":{"CIVIL":-1}}}
+      ]
+    },
+    {"id":"E40","title":"技术人才回流","description":"一批海外工程师希望在本地创办工作室。","weight":4,"fromQuarter":3,
+      "options": [
+        {"id":"A","label":"提供研发场地","cost":4,"effect":{"metrics":{"ECONOMY":1,"EDUCATION":1}}},
+        {"id":"B","label":"开放共享办公区","cost":0,"effect":{"metrics":{"EDUCATION":0.5},"groups":{"EXPERTS":1}}}
+      ]
+    },
+    {"id":"E41","title":"公交票价听证","description":"公交运营方提出调整票价的方案。","weight":5,"fromQuarter":3,
+      "options": [
+        {"id":"A","label":"补贴通勤线路","cost":3,"effect":{"metrics":{"INEQUALITY":-1},"groups":{"WORKERS":1}}},
+        {"id":"B","label":"允许小幅涨价","cost":0,"effect":{"metrics":{"ECONOMY":0.5},"groups":{"WORKERS":-1}}}
+      ]
+    },
+    {"id":"E42","title":"电网检修","description":"供电部门申请提前更换老化变压器。","weight":5,"fromQuarter":3,
+      "options": [
+        {"id":"A","label":"提前更换","cost":4,"effect":{"metrics":{"INFRASTRUCTURE":2}}},
+        {"id":"B","label":"错峰供电","cost":0,"effect":{"metrics":{"ECONOMY":-0.5},"groups":{"OWNERS":-1}}}
+      ]
+    },
+    {"id":"E43","title":"中期施政报告","description":"议会要求政府说明前两年的建设进展。","quarter":9,
+      "options": [
+        {"id":"A","label":"公开项目清单","cost":1,"effect":{"metrics":{"STABILITY":1},"groups":{"EXPERTS":1}}},
+        {"id":"B","label":"提交简报","cost":0,"effect":{"metrics":{"STABILITY":0.5}}}
+      ]
+    },
+    {"id":"E44","title":"农业技术展","description":"农业协会邀请政府推广新型农机。","weight":4,"fromQuarter":3,
+      "options": [
+        {"id":"A","label":"资助示范农场","cost":3,"effect":{"metrics":{"ECONOMY":0.5},"groups":{"FARMERS":2}}},
+        {"id":"B","label":"组织技术交流","cost":0,"effect":{"metrics":{"EDUCATION":0.5},"groups":{"FARMERS":1}}}
+      ]
+    }
+  ]
+}
